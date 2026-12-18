@@ -1,12 +1,22 @@
 #!/bin/bash
 
+# This script is the TUI you interact with. Built with dialog, a TUI builder for Bash. 
+
+# This loop is where the whole menu is contained. Unless the user hits cancel and puts Bash into the
+# break condition, this loop doesn't end. 
+while true; do
+
 choice=$(dialog --stdout --title "Seth Kernel Manager" \
     --backtitle "SKM V0 Beta" \
     --menu "Welcome to SKM" 10 50 70 \
-    1 "Learn about this system" )
+    1 "Learn about this system" ) || break
 
 case $choice in
     1)
         dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 50
         ;;
 esac
+
+done
+# This clear serves to empty the terminal when the program is exited
+clear
