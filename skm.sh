@@ -13,7 +13,7 @@ choice=$(dialog --stdout --title "Seth Kernel Manager" \
 
 case $choice in
     1)
-        dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 50
+        dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 70
         ;;
 esac
 
