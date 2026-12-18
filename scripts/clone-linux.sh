@@ -10,3 +10,8 @@ echo "Current mainline: $mainline"
 echo "Current stable: $stable"
 
 echo "Cloning commands are not implemented yet."
+
+if ! command -v jq >/dev/null 2>&1; then
+    echo "Error: jq is not installed."
+    exit 1
+fi
