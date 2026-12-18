@@ -27,5 +27,4 @@ dialog
 jq
 
 Instructions and info:
-Make sure all scripts are executable and run the 'skm.sh' script
 The included Linux folder is where your selected kernel is cloned
