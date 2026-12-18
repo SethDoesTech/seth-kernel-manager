@@ -17,3 +17,8 @@ Here is the desired function of the program:
 
 6. You should be able to adjust your Limine configuration via the TUI, even if it only gives you
 directories and instructions to make entries manually
+
+
+Personal dependency reference:
+Bash(duh)
+Dialog
