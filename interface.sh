@@ -2,4 +2,5 @@
 
 dialog --title "Seth Kernel Manager" \
     --backtitle "SKM V0 Beta" \
-    --msgbox "Welcome to SKM!" 10 50
+    --menu "Welcome to SKM" 10 50 \
+    1 "Learn about this system" \
