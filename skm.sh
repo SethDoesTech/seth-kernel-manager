@@ -9,11 +9,16 @@ while true; do
 choice=$(dialog --stdout --title "Seth Kernel Manager" \
     --backtitle "SKM V0 Beta" \
     --menu "Welcome to SKM" 10 50 70 \
-    1 "Learn about this system" ) || break
+    1 "Learn about this system"  \
+    2 "Clone a kernel") || break
 
+# These are what executes when an option is chosen:
 case $choice in
     1)
         dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 70
+        ;;
+     2)
+       dialog --msgbox "$(bash scripts/clone-linux.sh)" 10 70
         ;;
 esac
 

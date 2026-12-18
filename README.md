@@ -22,3 +22,7 @@ directories and instructions to make entries manually
 Personal dependency reference:
 Bash(duh)
 Dialog
+
+Instructions and info:
+Make sure all scripts are executable and run the 'skm.sh' script
+The included Linux folder is where your selected kernel is cloned
