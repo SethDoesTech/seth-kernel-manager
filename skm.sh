@@ -17,9 +17,9 @@ case $choice in
     1)
         dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 70
         ;;
-     2)
-       dialog --msgbox "$(bash scripts/clone-linux.sh)" 10 70
-        ;;
+    2)
+    bash scripts/clone-linux.sh
+    ;;
 esac
 
 done

@@ -1,17 +1,38 @@
 #!/bin/bash
 
+if ! command -v jq >/dev/null 2>&1; then
+    echo "Error: jq is not installed."
+    exit 1
+fi
+
 # This gets the latest kernel releases from the web and declares them
 # as variables to be used for display in the TUI.
 releases=$(curl -fsSL https://www.kernel.org/releases.json)
 mainline=$(echo "$releases" | jq -r '.releases[] | select(.moniker == "mainline") | .version')
 stable=$(echo "$releases" | jq -r '.latest_stable.version')
-# Display the information in a user-friendly format
-echo "Current mainline: $mainline"
-echo "Current stable: $stable"
 
-echo "Cloning commands are not implemented yet."
+# Display kernel selection menu
+choice=$(dialog --stdout \
+    --title "Clone a kernel" \
+    --backtitle "SKM V0 Beta" \
+    --ok-label "Clone" \
+    --cancel-label "Back" \
+    --menu "Select a kernel to clone:" 15 70 5 \
+    1 "Newest Linus kernel ($mainline)" \
+    2 "Current stable kernel ($stable)") || exit 0
 
-if ! command -v jq >/dev/null 2>&1; then
-    echo "Error: jq is not installed."
-    exit 1
-fi
+# Execute selected cloning operation
+case "$choice" in
+    1)
+        clear
+        git clone --depth 1 --branch master \
+            https://github.com/torvalds/linux.git \
+            linux/mainline
+        ;;
+    2)
+        clear
+        git clone --depth 1 --branch "v$stable" \
+            https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
+            linux/stable
+        ;;
+esac
