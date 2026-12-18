@@ -3,6 +3,8 @@ Seth Kernel Manager is a TUI program designed for managing Linux kernels in comp
 I'm currently only planning on making this program for me and compatible with the systems I use, though
 I'll provide some instruction if you'd like to give it a go. 
 
+AI is used to assist in development.
+
 Here is the desired function of the program:
 
 1. You should be able to clone the current RC and current stable Kernel within the TUI
