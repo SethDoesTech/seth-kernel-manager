@@ -1,0 +1,1 @@
+This folder is where your selected kernel is cloned to. 
