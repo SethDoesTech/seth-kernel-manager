@@ -1,3 +1,12 @@
 #!/bin/bash
 
-echo "This is a placeholder script for cloning a kernel."
+# This gets the latest kernel releases from the web and declares them
+# as variables to be used for display in the TUI.
+releases=$(curl -fsSL https://www.kernel.org/releases.json)
+mainline=$(echo "$releases" | jq -r '.releases[] | select(.moniker == "mainline") | .version')
+stable=$(echo "$releases" | jq -r '.latest_stable.version')
+# Display the information in a user-friendly format
+echo "Current mainline: $mainline"
+echo "Current stable: $stable"
+
+echo "Cloning commands are not implemented yet."

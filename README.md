@@ -21,7 +21,8 @@ directories and instructions to make entries manually
 
 Personal dependency reference:
 Bash(duh)
-Dialog
+dialog
+jq
 
 Instructions and info:
 Make sure all scripts are executable and run the 'skm.sh' script
