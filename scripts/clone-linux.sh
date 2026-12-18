@@ -19,7 +19,8 @@ choice=$(dialog --stdout \
     --cancel-label "Back" \
     --menu "Select a kernel to clone:" 15 70 5 \
     1 "Newest Linus kernel ($mainline)" \
-    2 "Current stable kernel ($stable)") || exit 0
+    2 "Current stable kernel ($stable)" \
+    3 "View locally cloned kernels") || exit 0
 
 # Execute selected cloning operation
 case "$choice" in
@@ -35,4 +36,20 @@ case "$choice" in
             https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
             linux/stable
         ;;
+    3)
+    if [[ -f linux/mainline/Makefile ]]; then
+        local_mainline=$(make -s -C linux/mainline kernelversion)
+    else
+        local_mainline="Not cloned"
+    fi
+
+    if [[ -f linux/stable/Makefile ]]; then
+        local_stable=$(make -s -C linux/stable kernelversion)
+    else
+        local_stable="Not cloned"
+    fi
+
+    dialog --title "Local kernels" \
+        --msgbox "Mainline: $local_mainline\nStable: $local_stable" 10 60
+    ;;
 esac
