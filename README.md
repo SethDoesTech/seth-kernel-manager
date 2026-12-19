@@ -25,6 +25,7 @@ Personal dependency reference:
 Bash(duh)
 dialog
 jq
+bc
 
 Instructions and info:
 The included Linux folder is where your selected kernel is cloned
