@@ -7,7 +7,7 @@
 while true; do
 
 choice=$(dialog --stdout --title "Seth Kernel Manager" \
-    --backtitle "SKM V0 Beta" \
+    --backtitle "SKM V1.0" \
     --menu "Welcome to SKM" 15 50 8 \
     1 "Learn about this system"  \
     2 "Clone a kernel" \
