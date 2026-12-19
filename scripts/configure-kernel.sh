@@ -22,7 +22,7 @@ fi
 # This menu displays the detected kernels for the user to choose from.
 tree=$(dialog --stdout \
     --title "Kernel Configuration" \
-    --backtitle "SKM V0 Beta" \
+    --backtitle "SKM" \
     --no-tags \
     --cancel-label "Back" \
     --menu "Select a local kernel:" 15 70 5 \
@@ -34,7 +34,7 @@ while true; do
 
     choice=$(dialog --stdout \
         --title "Kernel Configuration" \
-        --backtitle "SKM V0 Beta" \
+        --backtitle "SKM" \
         --cancel-label "Back" \
         --menu "Configure the selected kernel:" 15 70 5 \
     1 "Import running kernel configuration" \

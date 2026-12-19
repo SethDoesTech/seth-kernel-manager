@@ -37,8 +37,43 @@ tree=$(dialog --stdout \
     "${kernels[@]}") || exit 0
 
 # This checks if the selected kernel has a configuration.
-if [[ ! -s "$tree/.config" ]]; then
-    dialog --msgbox "Configure the selected kernel before compiling." 10 60
+# This creates an empty array for detected configurations.
+configs=()
+
+# This searches the selected kernel for configuration files.
+for file in "$tree"/.config "$tree"/.config-*; do
+    if [[ -f "$file" && -s "$file" ]]; then
+        name=$(basename "$file")
+        configs+=("$file" "$name")
+    fi
+done
+
+# This displays an error if no configurations are found.
+if [[ ${#configs[@]} -eq 0 ]]; then
+    dialog --msgbox "No kernel configurations found." 10 60
+    exit 1
+fi
+
+# This allows the user to select a configuration.
+config=$(dialog --stdout \
+    --title "Kernel Configuration Selection" \
+    --backtitle "SKM" \
+    --no-tags \
+    --cancel-label "Back" \
+    --menu "Select a configuration to compile with:" 15 70 5 \
+    "${configs[@]}") || exit 0
+
+# This makes the selected configuration active.
+if [[ "$config" != "$tree/.config" ]]; then
+    if ! cp --backup=numbered "$config" "$tree/.config"; then
+        dialog --msgbox "Failed to apply configuration." 10 60
+        exit 1
+    fi
+fi
+
+# This updates the selected configuration.
+if ! make -C "$tree" olddefconfig; then
+    dialog --msgbox "Failed to update configuration." 10 60
     exit 1
 fi
 
@@ -48,7 +83,7 @@ max_threads=$(nproc)
 # This allows the user to choose how many threads to compile with.
 threads=$(dialog --stdout \
     --title "Compilation Threads" \
-    --backtitle "SKM V0 Beta" \
+    --backtitle "SKM" \
     --inputbox "Available threads: $max_threads\nEnter the number of threads to use:" \
     12 60 "$max_threads") || exit 0
 

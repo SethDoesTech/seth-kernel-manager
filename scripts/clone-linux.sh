@@ -14,7 +14,7 @@ stable=$(echo "$releases" | jq -r '.latest_stable.version')
 # Display kernel selection menu
 choice=$(dialog --stdout \
     --title "Clone a kernel" \
-    --backtitle "SKM V0 Beta" \
+    --backtitle "SKM" \
     --ok-label "Clone" \
     --cancel-label "Back" \
     --menu "Select a kernel to clone:" 15 70 5 \
