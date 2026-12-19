@@ -30,7 +30,7 @@ done
 # This allows the user to select which kernel to compile.
 tree=$(dialog --stdout \
     --title "Kernel Compilation" \
-    --backtitle "SKM V0 Beta" \
+    --backtitle "SKM" \
     --no-tags \
     --cancel-label "Back" \
     --menu "Select a kernel to compile:" 15 70 5 \

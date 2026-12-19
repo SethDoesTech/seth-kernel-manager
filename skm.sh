@@ -12,7 +12,9 @@ choice=$(dialog --stdout --title "Seth Kernel Manager" \
     1 "Learn about this system"  \
     2 "Clone a kernel" \
     3 "Configure kernel" \
-    4 "Compile kernel") || break
+    4 "Compile kernel" \
+    5 "Install modules and generate UKI" \
+    6 "Manage Limine boot entries") || break
 
 # These are what executes when an option is chosen:
 case $choice in
@@ -20,14 +22,20 @@ case $choice in
         dialog --msgbox "$(bash scripts/learn-about-this-system.sh)" 10 70
         ;;
     2)
-    bash scripts/clone-linux.sh
-    ;;
+        bash scripts/clone-linux.sh
+        ;;
     3)
-    bash scripts/configure-kernel.sh
-    ;;
+        bash scripts/configure-kernel.sh
+        ;;
     4)
-    bash scripts/compile-kernel.sh
-    ;;
+        bash scripts/compile-kernel.sh
+        ;;
+    5)
+        bash scripts/generate-uki.sh
+        ;;
+    6)
+        bash scripts/limine.sh
+        ;;
 esac
 
 done
