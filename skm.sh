@@ -8,10 +8,11 @@ while true; do
 
 choice=$(dialog --stdout --title "Seth Kernel Manager" \
     --backtitle "SKM V0 Beta" \
-    --menu "Welcome to SKM" 10 50 70 \
+    --menu "Welcome to SKM" 15 50 70 \
     1 "Learn about this system"  \
     2 "Clone a kernel" \
-    3 "Configure kernel") || break
+    3 "Configure kernel" \
+    4 "Compile kernel") || break
 
 # These are what executes when an option is chosen:
 case $choice in
@@ -23,6 +24,9 @@ case $choice in
     ;;
     3)
     bash scripts/configure-kernel.sh
+    ;;
+    4)
+    bash scripts/compile-kernel.sh
     ;;
 esac
 
