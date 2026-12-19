@@ -9,7 +9,7 @@ Here is the desired function of the program:
 
 1. You should be able to clone the current RC and current stable Kernel within the TUI
 
-2. You should be able to copy your current terminal configuration easily
+2. You should be able to copy your current kernel configuration easily
 
 3. You should be able to launch menuconfig for direct modifications into a new window via the TUI
 

@@ -10,7 +10,8 @@ choice=$(dialog --stdout --title "Seth Kernel Manager" \
     --backtitle "SKM V0 Beta" \
     --menu "Welcome to SKM" 10 50 70 \
     1 "Learn about this system"  \
-    2 "Clone a kernel") || break
+    2 "Clone a kernel" \
+    3 "Configure kernel") || break
 
 # These are what executes when an option is chosen:
 case $choice in
@@ -19,6 +20,9 @@ case $choice in
         ;;
     2)
     bash scripts/clone-linux.sh
+    ;;
+    3)
+    bash scripts/configure-kernel.sh
     ;;
 esac
 

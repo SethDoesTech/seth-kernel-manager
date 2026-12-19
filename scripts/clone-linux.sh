@@ -22,7 +22,7 @@ choice=$(dialog --stdout \
     2 "Current stable kernel ($stable)" \
     3 "View locally cloned kernels") || exit 0
 
-# Execute selected cloning operation
+# Execute selected cloning operation, with failure handling for each option.
 case "$choice" in
     1)
         clear
