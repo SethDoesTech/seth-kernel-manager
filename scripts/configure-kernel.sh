@@ -39,7 +39,8 @@ while true; do
         --menu "Configure the selected kernel:" 15 70 5 \
     1 "Import running kernel configuration" \
     2 "Launch menuconfig" \
-    3 "Set custom kernel name") || break
+    3 "Set custom kernel name" \
+    4 "Reset to default configuration") || break
 
     case "$choice" in
         1)
@@ -68,7 +69,7 @@ while true; do
             clear
             make -C "$tree" menuconfig
             ;;
-                3)
+        3)
             # This checks if the selected kernel has a configuration.
             if [[ ! -f "$tree/.config" ]]; then
                 dialog --msgbox "A kernel configuration is required first." 10 60
@@ -94,6 +95,26 @@ while true; do
                 dialog --msgbox "Kernel suffix set to -$name" 10 60
             else
                 dialog --msgbox "Failed to set kernel name." 10 60
+            fi
+            ;;
+        4)
+            # This asks the user before resetting the kernel configuration.
+            dialog --yesno "Reset to the kernel's default configuration?" 10 60 || continue
+
+            # This backs up the existing configuration.
+            if [[ -f "$tree/.config" ]]; then
+                if ! cp --backup=numbered "$tree/.config" "$tree/.config.backup"; then
+                    dialog --msgbox "Configuration backup failed." 10 60
+                    continue
+                fi
+            fi
+
+            # This resets the kernel configuration to its defaults.
+            clear
+            if make -C "$tree" defconfig; then
+                dialog --msgbox "Kernel configuration reset to defaults." 10 60
+            else
+                dialog --msgbox "Failed to reset kernel configuration." 10 60
             fi
             ;;
     esac
