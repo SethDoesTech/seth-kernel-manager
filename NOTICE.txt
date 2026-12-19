@@ -1,0 +1,29 @@
+# Seth Kernel Manager (SKM)
+
+Copyright © 2026 Seth Langer
+
+Seth Kernel Manager is free and open-source software licensed under the GNU General Public License, version 3.
+
+## Additional terms under GPLv3 Section 7
+
+**1. Attribution**
+
+Redistributions and derivative works must preserve the original copyright notice and acknowledge Seth Kernel Manager by Seth Langer as the originating project.
+
+**2. Project identity**
+
+Independently maintained forks distributed to the public must clearly distinguish themselves from the original project through a distinct project name and branding. Modified distributions must not misrepresent their origin or imply official endorsement.
+
+**3. Names and branding**
+
+This license does not grant trademark rights to the Seth Kernel Manager name, SKM branding, or associated project logos. These names may be used for truthful attribution and identification of the original project.
+
+**4. Redistribution**
+
+Unmodified copies may be redistributed under the original project name in accordance with GPLv3.
+
+**5. Software freedom**
+
+Nothing in these additional terms is intended to restrict the rights to use, study, modify, or redistribute the software beyond what is permitted by GPLv3.
+
+The software is provided without warranty, as described in the GNU General Public License.

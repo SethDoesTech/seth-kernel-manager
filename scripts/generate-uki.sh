@@ -1,4 +1,8 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Seth Langer
+# Part of Seth Kernel Manager (SKM).
+# See LICENSE and NOTICE for applicable terms.
 
 # This checks if the required commands are available.
 for dependency in make mkinitcpio sudo; do

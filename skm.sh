@@ -1,4 +1,8 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Seth Langer
+# Part of Seth Kernel Manager (SKM).
+# See LICENSE and NOTICE for applicable terms.
 
 # This script is the TUI you interact with. Built with dialog, a TUI builder for Bash. 
 
@@ -7,7 +11,7 @@
 while true; do
 
 choice=$(dialog --stdout --title "Seth Kernel Manager" \
-    --backtitle "SKM V1.0" \
+    --backtitle "SKM V1.0 Release" \
     --menu "Welcome to SKM" 15 50 8 \
     1 "Learn about this system"  \
     2 "Clone a kernel" \
