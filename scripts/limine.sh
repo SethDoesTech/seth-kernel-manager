@@ -74,14 +74,12 @@ view_config() {
 # This finds generated UKIs and allows the user to install one.
 add_kernel() {
     local kernels=()
-    local image filename release target required available temp
+    local file image filename release target required available temp
 
-    for file in "$uki_dir"/*.efi; do
-        if [[ -f "$file" ]]; then
-            kernels+=("$file" "$(basename "$file")")
-        fi
-    done
-
+    # This searches for generated UKIs with elevated permissions.
+    while IFS= read -r -d '' file; do
+        kernels+=("$file" "$(basename "$file")")
+    done < <(sudo find "$uki_dir" -maxdepth 1 -type f -name '*.efi' -print0)
     if [[ ${#kernels[@]} -eq 0 ]]; then
         dialog --msgbox "No generated UKIs found." 10 60
         return 1
@@ -114,8 +112,8 @@ add_kernel() {
     fi
 
     # This asks before making changes to the EFI partition.
-    dialog --yesno \
-        "Add $release to Limine?" 10 70 || return 0
+dialog --defaultno --yesno \
+    "Add $release to Limine?" 10 70 || return 0
 
     if ! sudo mountpoint -q "$esp"; then
         dialog --msgbox "EFI partition is not mounted." 10 60
